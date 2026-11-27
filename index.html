@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandeep Dasarathan Kumanan — Founder, Developer & Data Scientist</title>
+<meta name="description" content="Sandeep Dasarathan Kumanan — co-founder and lead developer of QIP Vortex. Full-stack engineering, data science, deep learning and cryptographic systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --bg2: #101012;
+    --line: #1e1e22;
+    --line2: #2a2a30;
+    --text: #ededea;
+    --muted: #7d7d82;
+    --dim: #4a4a50;
+    --accent: #d8c49a;   /* soft champagne */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif; font-weight: 300;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 300; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* faint vertical grid lines in the background */
+  .grid-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+    background-size: calc((min(100vw, 1180px) - 64px) / 4) 100%;
+    background-position: center; opacity: .35;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+  }
+  main, nav, footer { position: relative; z-index: 1; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,11,.75); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand svg { width: 28px; height: 28px; }
+  .brand b { font-family: 'Space Grotesk'; font-weight: 500; font-size: 1.02rem; letter-spacing: .01em; }
+  .links { display: flex; gap: 36px; }
+  .links a { font-size: .82rem; color: var(--muted); transition: color .25s; }
+  .links a span { color: var(--dim); margin-right: 6px; }
+  .links a:hover { color: var(--text); }
+  .status { display: flex; align-items: center; gap: 10px; font-size: .75rem; color: var(--muted); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(216,196,154,.6); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(216,196,154,.5); } 70% { box-shadow: 0 0 0 9px rgba(216,196,154,0); } 100% { box-shadow: 0 0 0 0 rgba(216,196,154,0); } }
+
+  /* ---------- HERO ---------- */
+  .hero { min-height: calc(100vh - 68px); display: flex; flex-direction: column; justify-content: center; padding: 80px 0 60px; }
+  .eyebrow { font-size: .78rem; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 14px; }
+  .eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--accent); }
+  .hero h1 { font-size: clamp(3rem, 9vw, 7.4rem); font-weight: 300; line-height: .98; margin: 34px 0 40px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero h1 .thin { color: var(--dim); }
+  .hero-foot { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; border-top: 1px solid var(--line); padding-top: 32px; }
+  .hero-foot p { color: var(--muted); font-size: 1.08rem; max-width: 560px; }
+  .hero-foot p strong { color: var(--text); font-weight: 400; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .meta div { font-size: .78rem; }
+  .meta .k { color: var(--dim); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
+  .meta .v { color: var(--text); font-family: 'JetBrains Mono'; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 130px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; margin-bottom: 70px; }
+  .sec-num { font-size: .8rem; color: var(--accent); padding-top: 14px; }
+  .sec-num span { display: block; color: var(--dim); margin-top: 6px; letter-spacing: .12em; text-transform: uppercase; font-size: .72rem; }
+  .sec-head h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 300; line-height: 1.1; max-width: 760px; }
+  .sec-head h2 em { font-style: normal; color: var(--muted); }
+  .body { margin-left: 260px; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .about p { color: var(--muted); font-size: 1.02rem; margin-bottom: 22px; }
+  .about p strong { color: var(--text); font-weight: 400; }
+  .timeline { list-style: none; border-left: 1px solid var(--line2); }
+  .timeline li { position: relative; padding: 0 0 34px 28px; }
+  .timeline li::before { content: ""; position: absolute; left: -4px; top: 8px; width: 7px; height: 7px; background: var(--bg); border: 1px solid var(--accent); border-radius: 50%; }
+  .timeline .t { font-size: .74rem; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
+  .timeline h3 { font-size: 1.08rem; margin: 4px 0 2px; }
+  .timeline p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+  /* skills — rows */
+  .rows { border-top: 1px solid var(--line2); }
+  .row {
+    display: grid; grid-template-columns: 60px 1fr 1.3fr; gap: 32px; align-items: baseline;
+    padding: 30px 0; border-bottom: 1px solid var(--line2); transition: padding .35s, background .35s;
+  }
+  .row:hover { padding-left: 14px; background: linear-gradient(to right, rgba(216,196,154,.04), transparent 70%); }
+  .row .i { font-size: .78rem; color: var(--dim); transition: color .3s; }
+  .row:hover .i { color: var(--accent); }
+  .row h3 { font-size: 1.35rem; font-weight: 400; }
+  .row p { color: var(--muted); font-size: .92rem; margin-bottom: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .tags span { font-family: 'JetBrains Mono'; font-size: .74rem; color: var(--text); opacity: .75; }
+  .tags span::before { content: "/ "; color: var(--dim); }
+
+  /* knowledge — numbered grid */
+  .kgrid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line2); border-left: 1px solid var(--line2); }
+  .kgrid div { padding: 34px 30px 40px; border-right: 1px solid var(--line2); border-bottom: 1px solid var(--line2); transition: background .3s; }
+  .kgrid div:hover { background: var(--bg2); }
+  .kgrid .n { font-size: .74rem; color: var(--accent); }
+  .kgrid h3 { font-size: 1.12rem; margin: 22px 0 10px; line-height: 1.3; }
+  .kgrid p { color: var(--muted); font-size: .88rem; }
+
+  /* contact */
+  .contact-big { font-family: 'Space Grotesk'; font-weight: 300; font-size: clamp(1.5rem, 5vw, 4.2rem); line-height: 1.1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .contact-big a { color: var(--text); border-bottom: 1px solid var(--line2); transition: color .3s, border-color .3s; }
+  .contact-big a:hover { color: var(--accent); border-color: var(--accent); }
+  .socials { display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap; }
+  .socials a { font-size: .85rem; color: var(--muted); display: inline-flex; gap: 10px; align-items: center; transition: color .25s; }
+  .socials a:hover { color: var(--accent); }
+  .socials svg { width: 12px; height: 12px; transition: transform .25s; }
+  .socials a:hover svg { transform: translate(2px,-2px); }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; font-size: .76rem; color: var(--dim); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+  .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .links, .status { display: none; }
+    .wrap { padding: 0 22px; }
+    .hero-foot, .about { grid-template-columns: 1fr; }
+    .sec-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 44px; }
+    .body { margin-left: 0; }
+    .row { grid-template-columns: 40px 1fr; }
+    .row > div:last-child { grid-column: 2; }
+    .kgrid { grid-template-columns: 1fr; }
+    section { padding: 90px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Home">
+      <!-- monogram: S built from two arcs inside a square -->
+      <svg viewBox="0 0 32 32" fill="none" stroke="#d8c49a" stroke-width="1.4">
+        <rect x="1" y="1" width="30" height="30"/>
+        <path d="M22 10.5a6 5 0 0 0-6-3.5c-3.6 0-6 1.8-6 4.4 0 5.6 12 3.4 12 9.4 0 2.8-2.6 4.7-6.2 4.7a6.4 5.4 0 0 1-6.3-3.8"/>
+      </svg>
+      <b>Sandeep Dasarathan Kumanan</b>
+    </a>
+    <div class="links mono">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#skills"><span>02</span>Skills</a>
+      <a href="#knowledge"><span>03</span>Knowledge</a>
+      <a href="#contact"><span>04</span>Contact</a>
+    </div>
+    <div class="status mono"><i class="dot"></i>London <span id="clock">--:--</span></div>
+  </div>
+</nav>
+
+<main>
+  <header class="hero wrap" id="top">
+    <div class="eyebrow mono rv">Founder &nbsp;/&nbsp; Developer &nbsp;/&nbsp; Data Scientist</div>
+    <h1 class="rv">Building systems<br>that <em>prove</em>, protect<br><span class="thin">and speak.</span></h1>
+    <div class="hero-foot rv">
+      <p>I'm <strong>Sandeep Dasarathan Kumanan</strong> — <strong>co-founder and lead developer of QIP Vortex</strong>, a UK cryptographic intellectual-property certification platform. I work where data science, deep learning and secure engineering meet.</p>
+      <div class="meta">
+        <div><div class="k">Based</div><div class="v">United Kingdom</div></div>
+        <div><div class="k">Company</div><div class="v">QIPVORTEX LTD</div></div>
+        <div><div class="k">Focus</div><div class="v">AI · Crypto · Full-stack</div></div>
+        <div><div class="k">Education</div><div class="v">MSc Data Science</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num mono">01<span>About</span></div>
+        <h2 class="rv">From data science to deep technology — <em>measured first, then built.</em></h2>
+      </div>
+      <div class="body about">
+        <div class="rv">
+          <p>I am a <strong>UK-based founder and engineer with roots in India</strong>. My foundation is an MSc in Data Science &amp; Computational Intelligence from Coventry University, which shaped a simple principle behind all my work: understand the data, then design the system.</p>
+          <p>At <strong>QIP Vortex</strong>, I lead the engineering of a platform that issues tamper-evident, hash-based certificates proving a creative work existed at a precise moment in time — spanning backend services, cloud infrastructure, payments, security and the certificate engine itself.</p>
+          <p>Alongside this, I develop <strong>deep-learning audio systems</strong>, including a text-to-speech engine with custom voice cloning that produces natural, expressive British speech.</p>
+        </div>
+        <ul class="timeline rv">
+          <li><div class="t mono">Now</div><h3>Co-founder &amp; Lead Developer</h3><p>QIP Vortex — cryptographic IP certification</p></li>
+          <li><div class="t mono">Now</div><h3>AI Voice Engineering</h3><p>Neural text-to-speech and voice cloning</p></li>
+          <li><div class="t mono">Education</div><h3>MSc Data Science &amp; Computational Intelligence</h3><p>Coventry University</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num mono">02<span>Skills</span></div>
+        <h2 class="rv">The tools I build with, <em>end to end.</em></h2>
+      </div>
+      <div class="body rows">
+        <div class="row rv"><div class="i mono">2.1</div><h3>Backend Engineering</h3><div><p>High-integrity services with strict ownership checks and deterministic processing.</p><div class="tags"><span>Go</span><span>Python</span><span>REST APIs</span><span>PostgreSQL</span></div></div></div>
+        <div class="row rv"><div class="i mono">2.2</div><h3>Frontend Development</h3><div><p>Clear, responsive interfaces with considered typography and polished flows.</p><div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>HTML / CSS</span></div></div></div>
+        <div class="row rv"><div class="i mono">2.3</div><h3>AI &amp; Deep Learning</h3><div><p>Speech synthesis, voice cloning and NLP pipelines trained on custom data.</p><div class="tags"><span>PyTorch</span><span>TTS</span><span>Voice Cloning</span><span>NLP</span></div></div></div>
+        <div class="row rv"><div class="i mono">2.4</div><h3>Data Science</h3><div><p>Statistical modelling and machine learning that turn raw data into decisions.</p><div class="tags"><span>Machine Learning</span><span>Pandas</span><span>Sentiment Analysis</span><span>KNN</span></div></div></div>
+        <div class="row rv"><div class="i mono">2.5</div><h3>Cloud &amp; DevOps</h3><div><p>Containerised production systems with multi-architecture builds and repeatable deploys.</p><div class="tags"><span>Docker</span><span>Google Cloud</span><span>Nginx</span><span>Linux</span></div></div></div>
+        <div class="row rv"><div class="i mono">2.6</div><h3>Security &amp; Payments</h3><div><p>Hardened webhooks, access control and subscription billing designed to fail safe.</p><div class="tags"><span>Stripe</span><span>Cryptographic Hashing</span><span>Access Control</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="knowledge">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num mono">03<span>Knowledge</span></div>
+        <h2 class="rv">Areas I understand <em>in depth.</em></h2>
+      </div>
+      <div class="body kgrid">
+        <div class="rv"><span class="n mono">3.1</span><h3>Cryptographic Proof of Authorship</h3><p>Hash-based certification binding a work to a verifiable moment in time.</p></div>
+        <div class="rv"><span class="n mono">3.2</span><h3>Deterministic Computing</h3><p>Identical results across machines and CPU architectures.</p></div>
+        <div class="rv"><span class="n mono">3.3</span><h3>Computational Intelligence</h3><p>Learning systems, optimisation and intelligent decision models.</p></div>
+        <div class="rv"><span class="n mono">3.4</span><h3>Speech &amp; Audio AI</h3><p>Neural voice synthesis, expression control and voice identity.</p></div>
+        <div class="rv"><span class="n mono">3.5</span><h3>Platform Architecture</h3><p>Multi-service systems, from database schema to deployment.</p></div>
+        <div class="rv"><span class="n mono">3.6</span><h3>Digital IP &amp; Compliance</h3><p>IP protection, UK data privacy and legal terms built into the product.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num mono">04<span>Contact</span></div>
+        <h2 class="rv">Open to collaborations and conversations on <em>AI, data and digital IP.</em></h2>
+      </div>
+      <div class="body rv">
+        <div class="contact-big"><a href="mailto:sandeepdasarathankumanan@gmail.com">sandeepdasarathankumanan<br>@gmail.com</a></div>
+        <div class="socials mono">
+          <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+          <a href="https://qipvortex.com" target="_blank" rel="noopener">QIP Vortex <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr"></span> Sandeep Dasarathan Kumanan</span>
+    <span>Designed &amp; built in the United Kingdom</span>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // live London time
+  function tick() {
+    try {
+      document.getElementById('clock').textContent =
+        new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
+    } catch (e) {}
+  }
+  tick(); setInterval(tick, 30000);
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
